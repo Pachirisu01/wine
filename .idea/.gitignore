@@ -3,3 +3,56 @@
 /workspace.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE и редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Секреты и локальные настройки
+.env
+.env.local
+*.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Логи
+*.log
+
+# Временные файлы
+*.tmp
+*.bak
+
+# Генерируется при запуске main.py
+index.html
