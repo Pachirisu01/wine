@@ -1,4 +1,6 @@
 from http.server import HTTPServer, SimpleHTTPRequestHandler
+
+from dotenv import load_dotenv
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 import pandas
 import datetime
@@ -6,11 +8,7 @@ import argparse
 import os
 
 
-FILE_NAME = os.getenv('WINE_DATA', 'wine3.xlsx')
-COLUMN_NAME = os.getenv('WINE_COLUMN', 'Категория')
 WINE_CARD_START_YEAR = 1920
-HOST = os.getenv('WINE_HOST', '127.0.0.1')
-PORT = int(os.getenv('WINE_PORT', 8000))
 TEMPLATE_NAME = 'template.html'
 OUTPUT_FILE = 'index.html'
 
@@ -65,29 +63,30 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         '--data',
-        default=FILE_NAME,
-        help=f'Путь к xlsx с данными (по умолчанию: {FILE_NAME})',
+        default=os.getenv('WINE_DATA', 'wine3.xlsx'),
+        help=f'Путь к xlsx с данными (по умолчанию: %(default)s)',
     )
     parser.add_argument(
         '--column',
-        default=COLUMN_NAME,
-        help=f'Колонка-категория в таблице (по умолчанию: {COLUMN_NAME})',
+        default=os.getenv('WINE_COLUMN', 'Категория'),
+        help=f'Колонка-категория в таблице (по умолчанию: %(default)s)',
     )
     parser.add_argument(
         '--host',
-        default=HOST,
-        help=f'Адрес сервера (по умолчанию: {HOST})',
+        default=os.getenv('WINE_HOST', '127.0.0.1'),
+        help=f'Адрес сервера (по умолчанию: %(default)s)',
     )
     parser.add_argument(
         '--port',
         type=int,
-        default=PORT,
-        help=f'Порт сервера (по умолчанию: {PORT})',
+        default=int(os.getenv('WINE_PORT', 8000)),
+        help=f'Порт сервера (по умолчанию: %(default)s)',
     )
     return parser.parse_args()
 
 
 def main() -> None:
+    load_dotenv()
     args = parse_args()
 
     products = load_products(args.data, args.column)
